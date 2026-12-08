@@ -184,6 +184,9 @@ export default function Layout({ children, title, subtitle }) {
             <span className="hidden rounded-full bg-slate-50 dark:bg-slate-800 px-3 py-1 text-[11px] font-semibold text-slate-500 ring-1 ring-inset ring-slate-200 dark:ring-slate-700 sm:inline-block">
               {ROLE_LABEL[user?.role] || user?.role}
             </span>
+            <button onClick={toggleTheme} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="no-print rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800">
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
             {['admin', 'finance', 'supervisor'].includes(user?.role) && (
               <button onClick={() => window.print()} title="Print this page" aria-label="Print this page" className="no-print hidden rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 sm:block">
                 <Printer size={16} />

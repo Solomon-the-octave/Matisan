@@ -10,7 +10,8 @@ function getInitialTheme() {
   } catch {
     // localStorage unavailable (private mode, etc.) — fall through to system preference.
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  // Light is the default for first-time visitors; the toggle remembers a choice.
+  return 'light'
 }
 
 // Index.html already applies the right class before first paint (no flash);
